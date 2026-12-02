@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trạm Mẹo Điện Thoại: đồ dùng trong video</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14161a;--soft:#5b6370;--line:#e3e6ea;--accent:#d8402a;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1114;--card:#191c21;--ink:#eef0f3;--soft:#a3abb7;--line:#2a2f37;
+--accent:#ff6b52;--on:#14161a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,
+"Helvetica Neue",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 4px}
+.lead{color:var(--soft);margin:0 0 16px}
+.ad{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--card);border-radius:8px;
+padding:10px 12px;margin:0 0 16px;font-size:.95rem}
+input{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;
+padding:12px 14px;margin:0 0 16px}
+input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;
+grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.code{grid-row:1 / span 3;font-weight:700;font-variant-numeric:tabular-nums;border:1px solid var(--line);
+border-radius:8px;padding:6px 10px;text-align:center;min-width:64px}
+.code small{display:block;font-weight:400;color:var(--soft);font-size:.7rem;text-transform:uppercase;
+letter-spacing:.06em}
+.name,.price,.go{grid-column:2}
+.name{font-weight:600;overflow-wrap:anywhere}
+.price{color:var(--soft);font-size:.9rem}
+.go{display:inline-block;justify-self:start;margin-top:6px;background:var(--accent);color:var(--on);
+text-decoration:none;font-weight:600;border-radius:8px;padding:9px 14px}
+.note,.none{color:var(--soft);font-size:.85rem;margin-top:20px}
+.none{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Trạm Mẹo Điện Thoại: đồ dùng trong video</h1>
+<p class="lead">Những món kênh nhắc tới, xếp theo mã sản phẩm hiện trong video.</p>
+<p class="ad">Quảng cáo · Có link tiếp thị liên kết: kênh có thể nhận hoa hồng khi bạn mua qua link, giá bạn trả không đổi.</p>
+<input type="search" aria-label="Gõ mã hoặc tên sản phẩm" placeholder="Gõ mã hoặc tên sản phẩm">
+<ul>
+<li data-find="107 Giá đỡ điện thoại Yosunlix xoay 360°"><div class="code"><small>Mã</small>107</div><div class="name">Giá đỡ điện thoại Yosunlix xoay 360°</div><a class="go" href="https://s.shopee.vn/2VtkIYxvPF" rel="sponsored nofollow noopener" target="_blank">Xem trên Shopee</a></li>
+</ul>
+<p class="none">Không tìm thấy mã này.</p>
+<p class="note">Cập nhật ngày 02/12/2026. Giá có thể đã đổi: giá đúng là giá trên trang bán.</p>
+</main>
+<script>
+const box=document.querySelector('input'),items=[...document.querySelectorAll('li')],none=document.querySelector('.none');
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+box.addEventListener('input',()=>{const q=fold(box.value.trim());let shown=0;
+for(const li of items){const hit=!q||fold(li.dataset.find).includes(q);li.hidden=!hit;if(hit)shown++}
+none.style.display=shown?'none':'block'});
+</script>
+</body>
+</html>
